@@ -1,74 +1,89 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import SectionLabel from "@/components/ui/SectionLabel";
 import ProjectCard from "@/components/ui/ProjectCard";
 import Button from "@/components/ui/Button";
-import FadeUp from "@/components/ui/FadeUp";
-import ProjectDetailModal from "@/components/ui/ProjectDetailModal";
-import AllProjectsModal from "@/components/ui/AllProjectsModal";
 import { projects } from "@/data/projects";
-import { Project } from "@/types";
+
+const VISIBLE_COUNT = 4;
 
 export default function Projects() {
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-  const [showAllModal, setShowAllModal] = useState(false);
+  const [showModal, setShowModal] = useState(false);
+  const [closing, setClosing] = useState(false);
 
-  const displayedProjects = projects.slice(0, 4);
+  const visibleProjects = projects.slice(0, VISIBLE_COUNT);
+  const remainingCount = projects.length - VISIBLE_COUNT;
+
+  const closeModal = () => {
+    setClosing(true);
+    setTimeout(() => {
+      setShowModal(false);
+      setClosing(false);
+    }, 200);
+  };
+
+  useEffect(() => {
+    if (!showModal) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeModal();
+    };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [showModal]);
 
   return (
-    <>
-      <section id="projects" className="py-24 bg-[#f6f4f1]">
-        <div className="max-w-[1200px] mx-auto px-13">
+    <section className="sec" id="projects">
+      <div className="wrap">
+        <div className="sec-head">
+          <SectionLabel>Projects</SectionLabel>
+          <h2>Selected work</h2>
+        </div>
 
-          {/* Header */}
-          <div className="flex items-end justify-between mb-12 gap-6 max-md:flex-col max-md:items-start">
-            <div>
-              <FadeUp delay={0.05}>
-                <SectionLabel>03 — Work</SectionLabel>
-              </FadeUp>
-              <FadeUp delay={0.1}>
-                <h2 className="font-serif text-[clamp(34px,4vw,54px)] font-bold leading-[1.1] tracking-[-0.02em] text-[#0e0e0e]">
-                  Featured projects.
-                </h2>
-              </FadeUp>
-            </div>
-            <FadeUp delay={0.15}>
-              <Button
-                onClick={() => setShowAllModal(true)}
-                variant="line"
-                className="flex-shrink-0 self-end max-md:self-start"
-              >
-                View All Work ({projects.length})
-              </Button>
-            </FadeUp>
+        <div className="proj-grid">
+          {visibleProjects.map((project) => (
+            <ProjectCard key={project.id} project={project} />
+          ))}
+        </div>
+
+        {remainingCount > 0 && (
+          <div className="proj-more-wrap">
+            <Button variant="ghost" onClick={() => setShowModal(true)}>
+              Show all projects ({projects.length})
+            </Button>
           </div>
+        )}
+      </div>
 
-          {/* 2×2 Grid — first 4 */}
-          <div className="grid grid-cols-2 gap-[22px] max-md:grid-cols-1">
-            {displayedProjects.map((project, i) => (
-              <FadeUp key={project.id} delay={i * 0.1} amount={0.05}>
-                <ProjectCard
-                  project={project}
-                  className="h-full"
-                  onClick={() => setSelectedProject(project)}
-                />
-              </FadeUp>
-            ))}
+      {showModal && (
+        <div
+          className={`proj-modal-overlay ${closing ? "closing" : ""}`}
+          onClick={closeModal}
+        >
+          <div className="proj-modal" onClick={(e) => e.stopPropagation()}>
+            <div className="proj-modal-head">
+              <h3>All projects ({projects.length})</h3>
+              <button
+                className="proj-modal-close"
+                onClick={closeModal}
+                aria-label="Close"
+              >
+                ✕
+              </button>
+            </div>
+            <div className="proj-modal-body">
+              <div className="proj-grid">
+                {projects.map((project) => (
+                  <ProjectCard key={project.id} project={project} />
+                ))}
+              </div>
+            </div>
           </div>
         </div>
-      </section>
-
-      {/* Modals */}
-      <ProjectDetailModal
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
-      />
-      <AllProjectsModal
-        projects={projects}
-        open={showAllModal}
-        onClose={() => setShowAllModal(false)}
-        onSelect={(p) => setSelectedProject(p)}
-      />
-    </>
+      )}
+    </section>
   );
 }
