@@ -4,42 +4,34 @@ export const personalInfo: PersonalInfo = {
     name: "Dinesh Kumar",
     displayName: "Dinesh.Kumar",
     initials: "DK",
-    title: "Full Stack Engineer",
+    title: "Full-Stack Developer",
     location: "Karachi, Pakistan",
     remoteLabel: "Remote OK",
-    bio: "I'm Dinesh Kumar — a full-stack engineer with 1+ years crafting high-performance web applications. From system design to polished frontends, I bring ideas to life with clean code and sharp execution.",
-    tagline: "products that scale.",
-    email: "dineshnarwani175@gmail.com",
+    bio: "Full-stack developer with experience building and hardening production APIs. I've designed and shipped a full-stack expense-tracking platform (React Native + React + Node.js/Express) with a Redis cache-aside layer, parallel Prisma/raw-SQL analytics queries, and ownership-scoped queries to prevent IDOR — backed by hands-on QA automation experience (Selenium, pytest) that shapes how I test and secure what I build.",
+    tagline: "reliable, secure products.",
+    email: "Dineshnarwani175@gmail.com",
     phone: "+92 336-3802440",
-    company: "Open to work",
-    education: "B.Sc. Computer Science, UOK",
-    focus: "Full Stack Engineering",
+    company: "Seeking backend-focused / full-stack roles",
+    education: "B.S. Computer Science (GPA 3.14), University of Karachi",
+    focus: "Backend-Focused Full Stack Engineering",
     availableFrom: "Available",
-    imageSrc: "/Profile.jpeg",
+    imageSrc: "/profile.png",
     CVPath: "/resume.pdf",
     stats: [
         { num: "1+", label: "Years Experience" },
-        // { num: "40+", label: "Projects Shipped" },
-        // { num: "3",   label: "Top-tier Companies" },
     ],
     socials: [
         { label: "GitHub", href: "https://github.com/Dinesh-Kumar143", shortLabel: "Gh" },
         { label: "LinkedIn", href: "https://www.linkedin.com/in/dinesh-kumar17/", shortLabel: "Li" },
-        // { label: "Twitter",  href: "https://twitter.com",  shortLabel: "Tw" },
-        // { label: "Dribbble", href: "https://dribbble.com", shortLabel: "Dr" },
     ],
     facts: [
-        // { icon: "☕", text: "Coffee-powered — 4 cups per day, minimum" },
-        // { icon: "🌐", text: "Open source contributor, 200+ GitHub stars" },
-        // { icon: "⌨️", text: "Mechanical keyboard enthusiast — Cherry MX Blues" },
-        // { icon: "📝", text: "Technical blogger — 15k monthly readers" },
     ],
     aboutParagraphs: [
-        "I’m a <strong>full-stack software developer</strong> based in Karachi with hands-on experience building modern, scalable web applications using the MERN stack and Next.js. I specialize in developing end-to-end solutions — from designing secure backend systems and APIs to crafting responsive, user-friendly frontends.",
+        "I'm a <strong>full-stack developer</strong> based in Karachi who enjoys building and hardening production APIs — from designing secure backend systems and REST APIs to building responsive React and React Native frontends.",
 
-        "Over time, I’ve worked in fast-paced development environments where I’ve enhanced and debugged production-level applications, implemented secure authentication systems, and optimized performance through clean, maintainable code. I have practical experience with Docker-based deployments, database management with MongoDB, and integrating real-world features that align with evolving business needs.",
+        "My flagship project is a full-stack expense-tracking platform spanning React Native, React and Node.js/Express, with a Redis cache-aside layer, parallel Prisma/raw-SQL analytics queries, and ownership-scoped queries to prevent IDOR. I also bring hands-on QA automation experience — Selenium WebDriver and pytest integrated into CI/CD pipelines — which directly shapes how carefully I test and secure what I build.",
 
-        "Beyond development, I enjoy solving complex problems, collaborating with teams, and continuously improving my skills. I’ve built multiple projects including full-stack authentication systems and API-driven applications, and I’m always eager to explore new technologies and contribute to impactful software solutions."
+        "I've worked across SQA and full-stack internships, refactoring production Next.js APIs, implementing JWT + bcrypt RBAC systems, containerizing services with Docker, and automating regression testing. I'm always looking to deepen my backend expertise and contribute to impactful, secure software."
         ,
     ],
 };
