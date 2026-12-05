@@ -1,67 +1,103 @@
-# Portfolio Website
+<div align="center">
 
-A modern, fully responsive portfolio website built with Next.js 15, TypeScript, and Tailwind CSS. Features a clean design with smooth animations, contact form integration, and project showcases.
+# 👋 Hi, I'm Dinesh Kumar
+
+### Full-Stack Developer — React · Node.js · PostgreSQL · MongoDB · Redis
+
+This repo powers my personal portfolio — a fast, animated, dark-mode-ready site built from scratch with Next.js 15, showcasing my work, skills, and experience.
+
+[![Next.js](https://img.shields.io/badge/Next.js-15-black?logo=next.js)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-CSS-38BDF8?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![Deployed on Vercel](https://img.shields.io/badge/Deployed-Vercel-black?logo=vercel)](https://dinesh-kumar-n-portfolio.vercel.app/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+**[🌐 Live Site](https://dinesh-kumar-n-portfolio.vercel.app/)** · **[🐛 Report an Issue](https://github.com/Dinesh-Kumar143/portfolio/issues)** · **[💼 LinkedIn](https://www.linkedin.com/in/dinesh-kumar17/)**
+
+</div>
+
+---
+
+## 📖 Table of Contents
+
+- [About](#-about-this-project)
+- [Features](#-features)
+- [Tech Stack](#️-tech-stack)
+- [Getting Started](#️-getting-started)
+- [Project Structure](#-project-structure)
+- [Customization](#-making-it-yours)
+- [Sections Overview](#-sections-overview)
+- [Deployment](#-deployment)
+- [Contact](#-lets-connect)
+
+---
+
+## 🧠 About This Project
+
+This portfolio isn't a drag-and-drop template — every section is built from typed, centralized data files (`src/data/*.ts`), so the entire site's content can be edited without ever touching a component. It's also a small demonstration of how I like to build real products: clean architecture, dark mode done properly (no flash-of-wrong-theme), scroll-triggered motion with zero animation-library bloat, and an animated modal gallery instead of an endless scroll of project cards.
+
+> 💡 I'm an Full-stack developer who enjoys building and hardening production APIs — from secure backend systems to responsive React/React Native frontends. This site is where you can see that work in one place.
+
+---
 
 ## 🚀 Features
 
-- **Modern Tech Stack**: Built with Next.js 15, React 19, TypeScript, and Tailwind CSS
-- **Fully Responsive**: Mobile-first design approach ensuring optimal viewing on all devices
-- **Smooth Animations**: Scroll-reveal animations and interactive UI elements
-- **Contact Form**: Integrated email service with Brevo API for contact form submissions
-- **Rate Limiting**: Built-in protection against spam (3 emails per hour per IP)
-- **Project Showcase**: Dynamic project cards with live demo and GitHub links
-- **Skills Section**: Animated skill bars with percentage indicators
-- **Experience Timeline**: Professional experience displayed in an elegant timeline
-- **SEO Optimized**: Meta tags and structured data for better search engine visibility
-- **Font Optimization**: Custom fonts (Playfair Display & DM Sans) with Next.js font optimization
+| | |
+|---|---|
+| ⚡ **Next.js 15 + React 19** | Modern App Router conventions throughout |
+| 🌓 **Light & Dark Mode** | Toggle with `localStorage` persistence — no flash on load |
+| 🪄 **Scroll-Reveal Animations** | Custom `IntersectionObserver` hooks power reveal + timeline animations — no Framer Motion needed |
+| 🗂️ **Project Modal Gallery** | 4 featured projects shown up front; "Show all projects" opens an animated modal with the full list |
+| 🧩 **Typed Data Layer** | All bio, skills, experience, and project content lives in typed `.ts` files |
+| 📱 **Fully Responsive** | From a 320px phone to a 4K monitor |
+| 🔍 **SEO Ready** | Metadata & Open Graph tags out of the box |
+| 🔤 **Optimized Typography** | `next/font` with Fraunces (serif), Inter (sans), and IBM Plex Mono |
+| 🎯 **Interactive Hero** | Mouse-reactive gradient-orb background with parallax depth |
 
-## 📋 Prerequisites
+---
 
+## 🛠️ Tech Stack
+
+```
+Frontend     → Next.js 15 · React 19 · TypeScript · Tailwind CSS
+Animation    → Custom IntersectionObserver hooks
+Fonts        → Fraunces · Inter · IBM Plex Mono (via next/font/google)
+Deployment   → Vercel
+```
+
+
+
+## ⚙️ Getting Started
+
+### Prerequisites
 - Node.js 18+
-- npm, yarn, or pnpm
-- Brevo account (for contact form email service)
-- Google reCAPTCHA account (optional, for spam protection)
+- npm / yarn / pnpm
 
-## 🛠️ Installation
+### 1. Clone & install
 
-1. **Clone the repository**
+```bash
+git clone https://github.com/Dinesh-Kumar143/portfolio.git
+cd portfolio
+npm install
+```
 
-   ```bash
-   git clone https://github.com/Dinesh-Kumar143/portfolio.git
-   cd portfolio
-   ```
+### 2. Run it locally
 
-2. **Install dependencies**
+```bash
+npm run dev
+```
 
-   ```bash
-   npm install
-   # or
-   yarn install
-   # or
-   pnpm install
-   ```
+Visit **http://localhost:3000** to view it.
 
-3. **Set up environment variables**
+### 3. Build for production
 
-   Create a `.env.local` file in the root directory:
+```bash
+npm run build
+npm start
+```
 
-   ```env
-   # Brevo Email Service
-   BREVO_API_KEY=your_brevo_api_key_here
-   RECIPIENT_EMAIL=your_email@example.com
-   BREVO_SENDER_EMAIL=noreply@yourdomain.com
-   BREVO_SENDER_NAME=Portfolio Contact Form
-   ```
-
-   **Note:** Never commit `.env.local` to version control. It's already in `.gitignore`.
-
-4. **Run the development server**
-
-   ```bash
-   npm run dev
-   ```
-
-   Open [https://dinesh-kumar-n-portfolio.vercel.app/](https://dinesh-kumar-n-portfolio.vercel.app/) to view the site.
+---
 
 ## 📁 Project Structure
 
@@ -69,148 +105,102 @@ A modern, fully responsive portfolio website built with Next.js 15, TypeScript, 
 portfolio/
 ├── public/
 │   ├── projects/          # Project screenshots
-│   ├── resume.pdf         # Your resume file
-│   └── Profile.jpeg       # Profile image
+│   ├── resume.pdf
+│   └── Profile.jpeg
 ├── src/
 │   ├── app/
-│   │   ├── api/
-│   │   │   └── contact/   # Contact form API route
-│   │   ├── globals.css    # Global styles
-│   │   ├── layout.tsx     # Root layout
-│   │   └── page.tsx       # Home page
+│   │   ├── globals.css    # Design tokens + all component styles
+│   │   ├── layout.tsx     # Root layout (fonts, theme init script)
+│   │   └── page.tsx       # Home page composition
 │   ├── components/
 │   │   ├── layout/        # Navbar, Footer, MobileDrawer
-│   │   ├── sections/      # Hero, About, Skills, Projects, etc.
-│   │   └── ui/            # Reusable UI components
-│   ├── data/
-│   │   ├── experience.ts  # Work experience data
-│   │   ├── personal.ts    # Personal information
-│   │   ├── projects.ts    # Project data
-│   │   └── skills.ts      # Skills data
-│   ├── hooks/             # Custom React hooks
-│   ├── lib/               # Utility functions
-│   └── types/             # TypeScript type definitions
-├── .env.local             # Environment variables (not in git)
-├── .env.example           # Example environment variables
-└── SETUP_EMAIL.md         # Email service setup guide
+│   │   ├── sections/      # Hero, About, Experience, Skills, Projects, Contact
+│   │   └── ui/            # Buttons, project cards, section labels
+│   ├── data/               # 🧠 Single source of truth for all content
+│   │   ├── personal.ts
+│   │   ├── experience.ts
+│   │   ├── projects.ts
+│   │   └── skills.ts
+│   ├── hooks/              # useScrollReveal, useTimeline, useActiveSection
+│   └── types/              # Shared TypeScript interfaces
 ```
 
-## 🎨 Customization
+---
 
-### Update Personal Information
+## 🎨 Making It Yours
 
-Edit `src/data/personal.ts` to update your personal details:
+Everything is data-driven — customizing content means editing a `.ts` file, never JSX.
 
+**Personal info** → `src/data/personal.ts`
 ```typescript
 export const personalInfo = {
   name: "Your Name",
   title: "Your Title",
   email: "your.email@example.com",
-  // ... more fields
+  // ...
 };
 ```
 
-### Add Projects
-
-Edit `src/data/projects.ts` to add or modify projects:
-
+**Projects** → `src/data/projects.ts`
 ```typescript
 {
   id: 1,
   title: "Project Name",
-  description: "Project description",
+  description: "What it does and why it matters",
   tags: ["React", "Node.js"],
   liveUrl: "https://...",
   githubUrl: "https://github.com/...",
-  imageUrl: "/projects/screenshot.png"
+  imageUrl: "/projects/screenshot.png",
 }
 ```
 
-### Update Skills
-
-Edit `src/data/skills.ts` to modify your skill set:
-
-```typescript
-{
-  id: "frontend",
-  label: "Frontend",
-  skills: [
-    { name: "React / Next.js", percentage: 95 }
-  ]
-}
-```
-
-### Update Experience
-
-Edit `src/data/experience.ts` to add work experience.
-
-## 📧 Contact Form Setup
-
-The contact form uses Brevo (formerly Sendinblue) for email delivery. Follow these steps:
-
-1. Sign up at [Brevo](https://www.brevo.com/)
-2. Get your API key from Settings → API Keys
-3. Verify your sender email address
-4. Add credentials to `.env.local`
-
-For detailed setup instructions, see `SETUP_EMAIL.md`.
-
-## 🔒 Security Features
-
-- **Environment Variables**: Sensitive data stored securely in `.env.local`
-- **Rate Limiting**: Prevents spam (3 emails/hour per IP)
-- **Input Validation**: Server-side validation for all form inputs
-- **CORS Protection**: API routes protected by Next.js defaults
-- **reCAPTCHA Ready**: Optional spam protection (add keys to enable)
-
-## 🚀 Deployment
-
-### Deploy to Vercel (Recommended)
-
-1. Push your code to GitHub
-2. Import project on [Vercel](https://vercel.com)
-3. Add environment variables in Vercel dashboard
-4. Deploy!
-
-### Deploy to Other Platforms
-
-```bash
-# Build for production
-npm run build
-
-# Start production server
-npm start
-```
-
-## 🛠️ Built With
-
-- [Next.js 15](https://nextjs.org/) - React framework
-- [React 19](https://react.dev/) - UI library
-- [TypeScript](https://www.typescriptlang.org/) - Type safety
-- [Tailwind CSS](https://tailwindcss.com/) - Styling
-- [Brevo API](https://www.brevo.com/) - Email service
-- [Google Fonts](https://fonts.google.com/) - Typography
-
-## 📝 License
-
-This project is open source and available under the [MIT License](LICENSE).
-
-## 👤 Author
-
-**Your Name**
-
-- GitHub: [@yourusername](https://github.com/yourusername)
-- LinkedIn: [Your Name](https://linkedin.com/in/yourprofile)
-- Email: your.email@example.com
-
-## 🤝 Contributing
-
-Contributions, issues, and feature requests are welcome!
-
-## ⭐ Show Your Support
-
-Give a ⭐️ if you like this project!
+**Skills** → `src/data/skills.ts` · **Experience** → `src/data/experience.ts`
 
 ---
 
-Made with ❤️ using Next.js
+## 🧭 Sections Overview
+
+| Section | What it shows |
+|---|---|
+| **Hero** | Name, title, availability status, bio, and CTA buttons |
+| **About** | Bio paragraphs + a quick-facts card (experience, education, location, socials) |
+| **Experience** | Animated vertical timeline of work history |
+| **Skills** | Grouped skill pills by category (Frontend, Backend, Data & Caching, DevOps, Languages) |
+| **Projects** | 4 featured project cards + a "Show all" modal with the complete list |
+| **Contact** | Direct email, phone, and social links — no form, just the fastest way to reach me |
+
+---
+
+## 🚢 Deployment
+
+**Vercel (recommended):**
+1. Push to GitHub
+2. Import the repo at [vercel.com](https://vercel.com)
+3. Deploy — zero config needed 🚀
+
+**Anywhere else:**
+```bash
+npm run build
+npm start
+```
+
+---
+
+## 🧑‍💻 Let's Connect
+
+**Dinesh Kumar** — Full-Stack Developer, Karachi, Pakistan
+
+[![GitHub](https://img.shields.io/badge/GitHub-Dinesh--Kumar143-181717?logo=github)](https://github.com/Dinesh-Kumar143)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-dinesh--kumar17-0A66C2?logo=linkedin)](https://www.linkedin.com/in/dinesh-kumar17/)
+[![Email](https://img.shields.io/badge/Email-Dineshnarwani175%40gmail.com-D14836?logo=gmail&logoColor=white)](mailto:Dineshnarwani175@gmail.com)
+[![Phone](https://img.shields.io/badge/Phone-%2B92%20336--3802440-25D366?logo=whatsapp&logoColor=white)](tel:+923363802440)
+
+---
+
+<div align="center">
+
+### ⭐ If this inspired your own portfolio, a star means a lot!
+
+*Built with Next.js, TypeScript, and a lot of attention to detail.*
+
+</div>
